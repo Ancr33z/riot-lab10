@@ -13,7 +13,7 @@ pipeline {
     }
     stages {
         stage('Checkout') {
-            steps { checkout scm }
+            steps { deleteDir(); checkout scm }
         }
         stage('Restore') {
             steps { bat 'dotnet restore CarService.sln -p:NuGetAudit=false' }

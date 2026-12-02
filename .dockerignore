@@ -3,5 +3,8 @@
 docs/**
 !docs/schema.sql
 .git
+.vs
+ci
+artifacts
 data
 .verify

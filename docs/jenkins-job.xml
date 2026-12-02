@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow-definition plugin="workflow-job">
+ <description>Lab 10 CI/CD: local Git → tests → Docker → Kubernetes lab10.</description>
+ <keepDependencies>false</keepDependencies>
+ <properties/>
+ <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps">
+  <scm class="hudson.plugins.git.GitSCM" plugin="git">
+   <configVersion>2</configVersion>
+   <userRemoteConfigs><hudson.plugins.git.UserRemoteConfig><url>git://127.0.0.1:9418/lab10.git</url></hudson.plugins.git.UserRemoteConfig></userRemoteConfigs>
+   <branches><hudson.plugins.git.BranchSpec><name>*/main</name></hudson.plugins.git.BranchSpec></branches>
+   <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations><submoduleCfg class="empty-list"/><extensions/>
+  </scm>
+  <scriptPath>Jenkinsfile</scriptPath><lightweight>false</lightweight>
+ </definition>
+ <triggers/><disabled>false</disabled>
+</flow-definition>
