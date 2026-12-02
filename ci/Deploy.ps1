@@ -11,6 +11,7 @@ function K {
 }
 New-Item -ItemType Directory artifacts -Force | Out-Null
 K get nodes
+if($Deployment -ne 'riot-server') { throw "Deployment '$Deployment' does not match deployment.yaml: expected riot-server" }
 & kubectl --context $context create namespace $namespace --dry-run=client -o yaml | & kubectl --context $context apply -f -
 if($LASTEXITCODE -ne 0) { throw 'Cannot create namespace' }
 K apply -f configmap.yaml -f service.yaml
