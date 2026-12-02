@@ -1,5 +1,6 @@
 ﻿param([Parameter(Mandatory=$true)][string]$Image, [string]$Deployment='riot-server')
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $context=$env:KUBE_CONTEXT
 if(-not $context) { $context='docker-desktop' }
 $namespace=$env:KUBE_NAMESPACE
@@ -20,11 +21,11 @@ $yaml | Set-Content artifacts/deployment.yaml -Encoding UTF8
 K apply -f artifacts/deployment.yaml
 K set image "deployment/$Deployment" "server=$Image"
 K rollout status "deployment/$Deployment" --timeout=180s
-K get 'deployments,pods,services' | Set-Content artifacts/kubernetes.txt
-K get deployment $Deployment -o json | Set-Content artifacts/deployment.json
+K get 'deployments,pods,services' | Set-Content artifacts/kubernetes.txt -Encoding UTF8
+K get deployment $Deployment -o json | Set-Content artifacts/deployment.json -Encoding UTF8
 & "$PSScriptRoot/Smoke.ps1" -Context $context -Namespace $namespace -Image $Image
 if(-not $?) { throw 'Smoke check failed' }
 $logs=K logs -l app=riot-server --tail=5000 --prefix=true
-$logs | Set-Content artifacts/server.log
+$logs | Set-Content artifacts/server.log -Encoding UTF8
 if(($logs -join "`n") -notmatch [regex]::Escape("Build version: $Image")) { throw 'New image version is absent from server log' }
-K get events --sort-by=.metadata.creationTimestamp | Set-Content artifacts/events.txt
+K get events --sort-by=.metadata.creationTimestamp | Set-Content artifacts/events.txt -Encoding UTF8
