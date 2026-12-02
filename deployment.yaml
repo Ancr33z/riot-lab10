@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: riot-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: riot-server
+  template:
+    metadata:
+      labels:
+        app: riot-server
+    spec:
+      containers:
+        - name: server
+          image: riot-lab10-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5009
+          env:
+            - name: APP_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: riot-config
+                  key: APP_MODE
+            - name: APP_VERSION
+              value: local
+            - name: SERVER_PORT
+              value: "5009"
+            - name: DATA_DIR
+              value: /data
+            - name: TZ
+              value: Europe/Minsk
+          readinessProbe:
+            tcpSocket:
+              port: 5009
+            initialDelaySeconds: 2
+            periodSeconds: 2
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          emptyDir: {}

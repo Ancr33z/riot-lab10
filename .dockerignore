@@ -1,0 +1,7 @@
+**/bin
+**/obj
+docs/**
+!docs/schema.sql
+.git
+data
+.verify
