@@ -1,0 +1,36 @@
+Started by user Lab10
+Checking out git git://127.0.0.1:9418/lab10.git into C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository git://127.0.0.1:9418/lab10.git
+ > git.exe init C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff # timeout=10
+ERROR: Error cloning remote repo 'origin'
+hudson.plugins.git.GitException: Could not init C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl$5.execute(CliGitAPIImpl.java:1082)
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl$2.execute(CliGitAPIImpl.java:828)
+	at PluginClassLoader for git//hudson.plugins.git.GitSCM.retrieveChanges(GitSCM.java:1236)
+	at PluginClassLoader for git//hudson.plugins.git.GitSCM._checkout(GitSCM.java:1326)
+	at PluginClassLoader for git//hudson.plugins.git.GitSCM.checkout(GitSCM.java:1293)
+	at PluginClassLoader for workflow-scm-step//org.jenkinsci.plugins.workflow.steps.scm.SCMStep.checkout(SCMStep.java:136)
+	at PluginClassLoader for workflow-cps//org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition.create(CpsScmFlowDefinition.java:168)
+	at PluginClassLoader for workflow-cps//org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition.create(CpsScmFlowDefinition.java:70)
+	at PluginClassLoader for workflow-job//org.jenkinsci.plugins.workflow.job.WorkflowRun.run(WorkflowRun.java:333)
+	at hudson.model.ResourceController.execute(ResourceController.java:97)
+	at hudson.model.Executor.run(Executor.java:456)
+Caused by: hudson.plugins.git.GitException: Command "git.exe init C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff" returned status code 128:
+stdout: 
+stderr: error: missing config value GIT_CONFIG_VALUE_0
+fatal: unable to parse command-line config
+
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl.launchCommandIn(CliGitAPIImpl.java:2852)
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl.launchCommandIn(CliGitAPIImpl.java:2777)
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl.launchCommandIn(CliGitAPIImpl.java:2772)
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl.launchCommand(CliGitAPIImpl.java:2055)
+	at PluginClassLoader for git-client//org.jenkinsci.plugins.gitclient.CliGitAPIImpl$5.execute(CliGitAPIImpl.java:1080)
+	... 10 more
+ERROR: Error cloning remote repo 'origin'
+ERROR: Maximum checkout retry attempts reached, aborting
+ERROR: Error cloning remote repo 'origin'
+ERROR: Maximum checkout retry attempts reached, aborting
+Finished: FAILURE

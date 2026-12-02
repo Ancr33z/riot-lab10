@@ -1,0 +1,40 @@
+{
+  "Date": "2026-12-02",
+  "Job": "riot-lab10",
+  "FinalBuild": 8,
+  "FinalResult": "SUCCESS",
+  "Image": "riot-lab10-server:8",
+  "Namespace": "lab10",
+  "Deployment": "riot-server",
+  "ReadyReplicas": 1,
+  "Tests": {
+    "integration": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "load": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "unit": {
+      "total": 51,
+      "passed": 51,
+      "failed": 0
+    }
+  },
+  "Load": "Clients=20 Requests=200 Errors=0 ElapsedMs=713,1 RequestsPerSecond=280,5",
+  "Smoke": {
+    "OrderId": 1,
+    "Status": "Completed",
+    "Operations": 4,
+    "Access": "Service via port-forward",
+    "Image": "riot-lab10-server:8"
+  },
+  "TestFailureBuild": 4,
+  "TestFailurePackageSkipped": true,
+  "TestFailureDeploySkipped": true,
+  "DeployFailureBuild": 5,
+  "ReleaseMarker": "lab10-v2"
+}
