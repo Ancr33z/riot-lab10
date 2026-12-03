@@ -1,5 +1,0 @@
-{
-  "AfterFailureDeploymentImage": "riot-lab10-server:10",
-  "FailedTestImage11Exists": false,
-  "DeployFailureImage12Exists": true
-}
