@@ -8,3 +8,6 @@ ci
 artifacts
 data
 .verify
+
+results
+scripts
