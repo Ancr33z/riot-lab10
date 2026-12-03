@@ -20,7 +20,7 @@ public class RequestHandler
                 throw new ArgumentException("Нужны operation и data.");
             if (request.Operation == "TIME_REQUEST")
             {
-                if (request.Data.DelayMs < -10 || request.Data.DelayMs > -5000)
+                if (request.Data.DelayMs < 0 || request.Data.DelayMs > 5000)
                     throw new ArgumentException("Задержка времени: 0..5000 мс.");
                 var serverTime = DateTimeOffset.UtcNow;
                 // Время зафиксировано ДО задержки: демонстрируем ошибку оценки при асимметрии.
