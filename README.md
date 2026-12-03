@@ -14,20 +14,14 @@
 cd C:\unik\RiOT\решение\lab10
 docker desktop start
 kubectl --context docker-desktop get nodes
-$env:JENKINS_HOME='C:\unik\RiOT\.lab10-ci\home'
-& 'C:\unik\RiOT\.lab10-ci\java\jdk-21.0.13.1+2-jre\bin\java.exe' -jar 'C:\unik\RiOT\.lab10-ci\jenkins.war' --httpListenAddress=127.0.0.1 --httpPort=8081
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Jenkins.ps1
 ```
 
 Дождаться Ready у Node. Jenkins: http://127.0.0.1:8081/job/riot-lab10/.
 Пользователь: lab10. Данные входа хранятся вне репозитория в локальной папке .lab10-ci.
-Jenkins и Git daemon слушают только 127.0.0.1. Если Jenkins уже открыт, повторно запускать его не нужно.
-Окно с командой Java оставить открытым. Git daemon при необходимости запустить в другом PowerShell:
-
-```powershell
-git daemon --reuseaddr --export-all --base-path=C:/unik/RiOT/.lab10-ci/repos --listen=127.0.0.1 --port=9418
-```
-
-Это окно также оставить открытым.
+Jenkins и Git daemon слушают только 127.0.0.1. Скрипт запускает их в фоне, если они ещё не работают.
+Он копирует Initialize-Jenkins.groovy в init.groovy.d. При старте Groovy настраивает метку
+исполнителя windows-lab10 и задание riot-lab10. Существующие пользователи и данные входа сохраняются.
 
 В задании riot-lab10 нажать **Build Now**. В номере сборки открыть **Console Output**,
 этапы смотреть в **Stage View**, отчёты и журналы — в **Artifacts** выбранной сборки.
@@ -73,8 +67,8 @@ GitHub и публичная публикация не используются.
 2. Restore — восстанавливает зависимости .NET.
 3. Build — собирает решение в Release.
 4. Test — отдельно запускает 51 прежнюю unit/регрессионную проверку, интеграционную и нагрузочную.
-5. Package — собирает riot-lab10-server:НОМЕР_СБОРКИ и сохраняет сведения об образе.
-6. Deploy — применяет YAML в lab10, обновляет образ, ждёт rollout и проверяет операции через Service.
+5. Package — собирает riot-lab10-server:lab10-НОМЕР-СОКРАЩЁННЫЙ_COMMIT и сохраняет сведения об образе.
+6. Deploy — запускает scripts/Deploy.ps1: применяет YAML в lab10, обновляет образ, ждёт rollout и проверяет операции через Service.
 
 Ошибка обязательной команды останавливает последующие этапы. post/always сохраняет доступные
 отчёты даже при ошибке. Каждый запуск получает чистый workspace.
@@ -88,8 +82,10 @@ Jenkins хранит только четыре последние сборки: 
 
 ## Что добавлено
 
-- Jenkinsfile — все этапы, развертывание, четыре операции через Service и сбор журналов.
-  Временный порт проверки 5012 закрывается автоматически. Отдельных .ps1 в проекте нет.
+- Jenkinsfile — короткое описание шести этапов по предоставленному примеру; команды bat выводятся в UTF-8.
+- scripts/Deploy.ps1 — развертывание, четыре TCP-операции через Service и проверка версии по исходнику и журналу.
+- scripts/Start-Jenkins.ps1 — запуск установленного Jenkins и локального Git daemon.
+- scripts/Initialize-Jenkins.groovy — настройка исполнителя и Pipeline from SCM при старте Jenkins.
 - docs/tests/NetworkTests.cs — TCP-интеграция и нагрузка 20 клиентов / 200 запросов.
 - docs/jenkins-job.xml — конфигурация Pipeline from SCM без секретов.
 - docs/tables.md, docs/experiments.md, docs/defense.md — результаты и объяснение для защиты.
@@ -97,6 +93,13 @@ Jenkins хранит только четыре последние сборки: 
 В Server/Program.cs добавлены вывод APP_VERSION и информационная строка ЛР10.
 Deployment передаёт версию образа, ConfigMap — APP_MODE=cicd.
 Dockerfile сохранён из ЛР9/ЛР8.
+
+Структура адаптирована из предоставленного примера: у нас CarService.sln, xUnit Category,
+Docker Desktop и TCP-порт 5009. HTTP, Minikube и компоненты системы доставки из примера не добавлены.
+Отчёты каждого запуска: results/НОМЕР/tests/*.trx, deploy.log, image.json, deployment.json,
+smoke.json, server.log и events.txt. Jenkins сохраняет их в Artifacts. Папка results не входит в Git.
+Временный локальный порт проверки выбирается автоматически и закрывается в finally.
+Job запускается вручную: после Build Now все этапы автоматические. Poll SCM не включён.
 
 ## Тестирование
 
@@ -123,7 +126,7 @@ commit/push и Build Now. Ожидается Failure на Test, Package и Deplo
 
 Ошибка Deploy: при исправных тестах в Jenkinsfile временно указать
 DEPLOYMENT = 'riot-server-missing', commit/push и Build Now. Образ будет собран,
-Deploy завершится ошибкой несовпадения имени с deployment.yaml до изменения ресурсов.
+Deploy завершится ошибкой NotFound при проверке Deployment до изменения ресурсов.
 Вернуть riot-server и повторить Pipeline.
 
 Новая версия: изменить информационную строку в Server/Program.cs, commit/push и Build Now.
@@ -138,7 +141,7 @@ Jenkins запускать от учётной записи, которой до
 
 Создать Pipeline job riot-lab10 → Definition: Pipeline script from SCM → SCM: Git →
 Repository URL: адрес своего репозитория → Branch: */main → Script Path: Jenkinsfile.
-Образец настройки — docs/jenkins-job.xml. Для службы отдельно настроить PATH, Docker и kubeconfig.
+Образец настройки — scripts/Initialize-Jenkins.groovy. Для службы отдельно настроить PATH, Docker и kubeconfig.
 Секреты хранить в Jenkins Credentials. На этом компьютере инструменты находятся в C:\unik\RiOT\.lab10-ci.
 Команды запуска выполнять в обычном PowerShell пользователя.
 
