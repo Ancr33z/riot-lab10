@@ -8,7 +8,7 @@ pipeline {
     }
     environment {
         IMAGE = "riot-lab10-server:${BUILD_NUMBER}"
-        DEPLOYMENT = 'riot-server'
+        DEPLOYMENT = 'riot-server-missing'
         KUBE_CONTEXT = 'docker-desktop'
         KUBE_NAMESPACE = 'lab10'
     }
