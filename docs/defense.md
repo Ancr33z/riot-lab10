@@ -27,7 +27,7 @@ BusinessLogic, Primary/Replica SQLite, Pub/Sub и пять логических 
 12. Build: dotnet build -c Release --no-restore. Собирает приложение и тесты.
 13. Test: три команды dotnet test с фильтрами Category. Проверки: 51 прежняя, одна интеграционная, одна нагрузочная.
 14. Успех тестов виден в Console Output и TRX из Artifacts.
-15. Ошибочный тест: сборка #4, ожидание большинства для пяти узлов заменено с 3 на 4.
+15. Ошибочный тест: сборка #15, ожидание большинства для пяти узлов заменено с 3 на 4.
 16. Assert.Equal не прошёл, dotnet test вернул ненулевой код; Package и Deploy помечены skipped.
 17. Dockerfile: SDK собирает Server, runtime запускает Server.dll; схема БД копируется в образ.
 18. Package: docker build выполняется только после Test.
@@ -100,3 +100,5 @@ NetworkTests запускает реальный TCP listener на свобод�
 
 Jenkinsfile не содержит паролей и токенов. Приватные файлы установленного Jenkins расположены вне проекта.
 При запуске Jenkins из IDE возможна некорректная унаследованная настройка Git; запускать его из обычного PowerShell.
+
+Текущая история Jenkins ограничена четырьмя записями: #14 SUCCESS, #15 Test FAILURE, #16 Deploy FAILURE, #17 SUCCESS. Исходные тесты сохранены, 53/53 прошли в финальном запуске.

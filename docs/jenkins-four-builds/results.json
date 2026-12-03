@@ -1,0 +1,55 @@
+{
+  "Date": "2026-12-03",
+  "History": [
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 17,
+      "result": "SUCCESS"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 16,
+      "result": "FAILURE"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 15,
+      "result": "FAILURE"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 14,
+      "result": "SUCCESS"
+    }
+  ],
+  "Tests": {
+    "integration": {
+      "passed": 1,
+      "failed": 0,
+      "total": 1
+    },
+    "load": {
+      "passed": 1,
+      "failed": 0,
+      "total": 1
+    },
+    "unit": {
+      "passed": 51,
+      "failed": 0,
+      "total": 51
+    }
+  },
+  "Load": "Clients=20 Requests=200 Errors=0 ElapsedMs=1538,3 RequestsPerSecond=130,0",
+  "Smoke": {
+    "OrderId": 1,
+    "Status": "Completed",
+    "Operations": 4,
+    "Access": "Service via port-forward",
+    "Image": "riot-lab10-server:17"
+  },
+  "OriginalSourceRestored": true
+}
