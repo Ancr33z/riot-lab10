@@ -1,0 +1,7 @@
+{
+  "AfterFailuresDeploymentImage": "riot-lab10-server:lab10-18-fc1a5cbd",
+  "FailedTestImages19": [],
+  "DeployFailureImages20": [
+    "riot-lab10-server:lab10-20-513de970"
+  ]
+}

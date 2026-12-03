@@ -139,6 +139,20 @@ Deploy завершится ошибкой NotFound при проверке Depl
 Jenkins запускать от учётной записи, которой доступны Docker и kubeconfig нужного кластера.
 Плагины: Pipeline, Git, Pipeline: Stage View; зависимости устанавливаются вместе с ними.
 
+Deploy, как в примере, проверяет существующий Deployment. Если ресурсов lab10 ещё нет,
+один раз подготовить их из папки проекта:
+
+```powershell
+docker build -t riot-lab10-server:latest -f Server/Dockerfile .
+kubectl --context docker-desktop create namespace lab10
+kubectl --context docker-desktop -n lab10 apply -f configmap.yaml -f deployment.yaml -f service.yaml
+kubectl --context docker-desktop -n lab10 rollout status deployment/riot-server
+```
+
+Для уже подготовленного namespace эти команды повторять не нужно. Затем Jenkins обновляет
+образ автоматически. Перед первым Pipeline исполнителю нужна метка windows-lab10;
+её устанавливает Initialize-Jenkins.groovy при запуске через Start-Jenkins.ps1.
+
 Создать Pipeline job riot-lab10 → Definition: Pipeline script from SCM → SCM: Git →
 Repository URL: адрес своего репозитория → Branch: */main → Script Path: Jenkinsfile.
 Образец настройки — scripts/Initialize-Jenkins.groovy. Для службы отдельно настроить PATH, Docker и kubeconfig.

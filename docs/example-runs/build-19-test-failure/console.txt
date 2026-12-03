@@ -1,0 +1,142 @@
+Started by user Lab10
+Checking out git git://127.0.0.1:9418/lab10.git into C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url git://127.0.0.1:9418/lab10.git # timeout=10
+Fetching upstream changes from git://127.0.0.1:9418/lab10.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.50.1.windows.1'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:9418/lab10.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 9f6e26705ef7f2d68e98e7f394e84c6666636931 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 9f6e26705ef7f2d68e98e7f394e84c6666636931 # timeout=10
+Commit message: "Verify sample pipeline stops on a failed original test"
+ > git.exe rev-list --no-walk fc1a5cbd094c45287d965c88340605621b67ef49 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 минут
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] deleteDir
+[Pipeline] script
+[Pipeline] {
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository git://127.0.0.1:9418/lab10.git
+ > git.exe init C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10 # timeout=10
+Fetching upstream changes from git://127.0.0.1:9418/lab10.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.50.1.windows.1'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:9418/lab10.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe config remote.origin.url git://127.0.0.1:9418/lab10.git # timeout=10
+ > git.exe config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 9f6e26705ef7f2d68e98e7f394e84c6666636931 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 9f6e26705ef7f2d68e98e7f394e84c6666636931 # timeout=10
+Commit message: "Verify sample pipeline stops on a failed original test"
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet --version   && git --version   && docker --version   && kubectl version --client 
+9.0.319
+git version 2.50.1.windows.1
+Docker version 28.4.0, build d8eb465
+Client Version: v1.32.2
+Kustomize Version: v5.5.0
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restore)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet restore CarService.sln -p:NuGetAudit=false 
+  Определение проектов для восстановления...
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Client\Client.csproj (за 99 мс).
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Server\Server.csproj (за 219 мс).
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\Tests.csproj (за 655 мс).
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet build CarService.sln -c Release --no-restore 
+  Client -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Client\bin\Release\net8.0\Client.dll
+  Server -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Server\bin\Release\net8.0\Server.dll
+  Tests -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:05.34
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet test docs/tests/Tests.csproj -c Release --no-build --filter "Category!=Integration&Category!=Load" --logger "trx;LogFileName=unit.trx" --results-directory results/19/tests 
+Тестовый запуск для C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Версия VSTest 17.14.1 (x64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+[xUnit.net 00:00:01.36]     CarService.Tests.ConsensusTests.Majority_IsCalculatedFromFixedMembership(total: 5, expected: 4) [FAIL]
+  Не пройден CarService.Tests.ConsensusTests.Majority_IsCalculatedFromFixedMembership(total: 5, expected: 4) [1 ms]
+  Сообщение об ошибке:
+   Assert.Equal() Failure: Values differ
+Expected: 4
+Actual:   3
+  Трассировка стека:
+     at CarService.Tests.ConsensusTests.Majority_IsCalculatedFromFixedMembership(Int32 total, Int32 expected) in C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\ConsensusTests.cs:line 36
+   at InvokeStub_ConsensusTests.Majority_IsCalculatedFromFixedMembership(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+Файл результатов: C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\results\19\tests\unit.trx
+
+Не пройден!: не пройдено     1, пройдено    50, пропущено     0, всего    51, длительность 3 s. - Tests.dll (net8.0)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+Stage "Package" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] echo
+Pipeline остановлен. Причина в Console Output.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
