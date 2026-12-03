@@ -27,7 +27,6 @@ pipeline {
             }
         }
         stage('Restore') {
-            steps { bat encoding: 'UTF-8', script: '@chcp 65001 >nul\r\ndotnet restore CarService.sln -p:NuGetAudit=false' }
         }
         stage('Build') {
             steps { bat encoding: 'UTF-8', script: '@chcp 65001 >nul\r\ndotnet build CarService.sln -c Release --no-restore' }
