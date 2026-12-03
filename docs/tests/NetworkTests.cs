@@ -89,6 +89,8 @@ public sealed class NetworkTests : IAsyncLifetime
         watch.Stop();
         Assert.Equal(20, ids.Distinct().Count());
         Assert.Single(assignments.Where(Success));
+        Assert.All(assignments.Where(r => !Success(r)), r =>
+            Assert.Contains("Механик занят", r.GetProperty("message").GetString()));
         var orders = (await Send("GetState")).GetProperty("data").EnumerateArray().ToArray();
         Assert.Equal(20, orders.Length);
         Assert.All(ids, id => Assert.Contains(orders, x => x.GetProperty("id").GetInt32() == id));
