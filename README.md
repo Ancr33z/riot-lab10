@@ -1,4 +1,4 @@
-# ЛР10 — CI/CD, вариант 5 «Автосервис»
+﻿# ЛР10 — CI/CD, вариант 5 «Автосервис»
 
 Продолжение ЛР9 в отдельной папке. Бизнес-логика и клиент сохранены.
 Добавлены Pipeline, сетевые тесты, проверка развертывания и вывод версии сборки в журнал.
@@ -14,12 +14,20 @@
 cd C:\unik\RiOT\решение\lab10
 docker desktop start
 kubectl --context docker-desktop get nodes
-powershell -ExecutionPolicy Bypass -File ci/Start-Jenkins.ps1
+$env:JENKINS_HOME='C:\unik\RiOT\.lab10-ci\home'
+& 'C:\unik\RiOT\.lab10-ci\java\jdk-21.0.13.1+2-jre\bin\java.exe' -jar 'C:\unik\RiOT\.lab10-ci\jenkins.war' --httpListenAddress=127.0.0.1 --httpPort=8081
 ```
 
 Дождаться Ready у Node. Jenkins: http://127.0.0.1:8081/job/riot-lab10/.
 Пользователь: lab10. Данные входа хранятся вне репозитория в локальной папке .lab10-ci.
-Jenkins и Git daemon слушают только 127.0.0.1.
+Jenkins и Git daemon слушают только 127.0.0.1. Если Jenkins уже открыт, повторно запускать его не нужно.
+Окно с командой Java оставить открытым. Git daemon при необходимости запустить в другом PowerShell:
+
+```powershell
+git daemon --reuseaddr --export-all --base-path=C:/unik/RiOT/.lab10-ci/repos --listen=127.0.0.1 --port=9418
+```
+
+Это окно также оставить открытым.
 
 В задании riot-lab10 нажать **Build Now**. В номере сборки открыть **Console Output**,
 этапы смотреть в **Stage View**, отчёты и журналы — в **Artifacts** выбранной сборки.
@@ -77,10 +85,8 @@ GitHub и публичная публикация не используются.
 
 ## Что добавлено
 
-- Jenkinsfile — Pipeline.
-- ci/Deploy.ps1 — YAML, обновление образа, rollout и сбор журналов.
-- ci/Smoke.ps1 — четыре операции через Service; временный порт 5012 закрывается автоматически.
-- ci/Start-Jenkins.ps1 — запуск установленного Jenkins и Git daemon.
+- Jenkinsfile — все этапы, развертывание, четыре операции через Service и сбор журналов.
+  Временный порт проверки 5012 закрывается автоматически. Отдельных .ps1 в проекте нет.
 - docs/tests/NetworkTests.cs — TCP-интеграция и нагрузка 20 клиентов / 200 запросов.
 - docs/jenkins-job.xml — конфигурация Pipeline from SCM без секретов.
 - docs/tables.md, docs/experiments.md, docs/defense.md — результаты и объяснение для защиты.
@@ -131,7 +137,7 @@ Jenkins запускать от учётной записи, которой до
 Repository URL: адрес своего репозитория → Branch: */main → Script Path: Jenkinsfile.
 Образец настройки — docs/jenkins-job.xml. Для службы отдельно настроить PATH, Docker и kubeconfig.
 Секреты хранить в Jenkins Credentials. На этом компьютере инструменты находятся в C:\unik\RiOT\.lab10-ci.
-Скрипт запуска рассчитан на обычный PowerShell пользователя.
+Команды запуска выполнять в обычном PowerShell пользователя.
 
 Документация: https://www.jenkins.io/doc/book/pipeline/jenkinsfile/,
 https://www.jenkins.io/doc/book/installing/war-file/.

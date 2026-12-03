@@ -1,4 +1,4 @@
-# Защита ЛР10 — вариант 5 «Автосервис»
+﻿# Защита ЛР10 — вариант 5 «Автосервис»
 
 ## Архитектура
 
@@ -14,7 +14,7 @@ BusinessLogic, Primary/Replica SQLite, Pub/Sub и пять логических 
 ## Что показывать на защите
 
 1. Исходная архитектура — схема и Client/Server; бизнес-операции прежние.
-2. Репозиторий — Client, Server, docs/tests, Jenkinsfile, ci и YAML. Результаты — docs/runs.
+2. Репозиторий — Client, Server, docs/tests, Jenkinsfile и YAML. Результаты — docs/runs.
 3. Git хранит версии кода и Pipeline; Jenkins строит конкретный commit.
 4. В настройках Job: Pipeline script from SCM, Git URL git://127.0.0.1:9418/lab10.git, ветка */main, Jenkinsfile в корне.
 5. Jenkins выполняет команды, учитывает код завершения и сохраняет историю запусков.
@@ -33,7 +33,7 @@ BusinessLogic, Primary/Replica SQLite, Pub/Sub и пять логических 
 18. Package: docker build выполняется только после Test.
 19. Тег образа равен BUILD_NUMBER. Это связывает сборку Jenkins и версию в Kubernetes.
 20. Jenkins и Kubernetes Docker Desktop используют общий локальный image store. Push в registry не выполняется.
-21. Deploy запускает ci/Deploy.ps1 и явно выбирает docker-desktop / lab10.
+21. Deploy содержит команды непосредственно в Jenkinsfile и явно выбирает docker-desktop / lab10.
 22. В deployment.json из Artifacts посмотреть spec.template.spec.containers[0].image.
 23. В Console Output найти deployment successfully rolled out: обновление завершилось и есть готовые экземпляры.
 24. kubectl -n lab10 get pods показывает Running и READY 1/1.
