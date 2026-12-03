@@ -14,7 +14,7 @@ BusinessLogic, Primary/Replica SQLite, Pub/Sub и пять логических 
 ## Что показывать на защите
 
 1. Исходная архитектура — схема и Client/Server; бизнес-операции прежние.
-2. Репозиторий — Client, Server, docs/tests, Jenkinsfile и YAML. Результаты — docs/runs.
+2. Репозиторий — Client, Server, docs/tests, Jenkinsfile, scripts и YAML. Результаты — docs/runs.
 3. Git хранит версии кода и Pipeline; Jenkins строит конкретный commit.
 4. В настройках Job: Pipeline script from SCM, Git URL git://127.0.0.1:9418/lab10.git, ветка */main, Jenkinsfile в корне.
 5. Jenkins выполняет команды, учитывает код завершения и сохраняет историю запусков.
@@ -27,13 +27,13 @@ BusinessLogic, Primary/Replica SQLite, Pub/Sub и пять логических 
 12. Build: dotnet build -c Release --no-restore. Собирает приложение и тесты.
 13. Test: три команды dotnet test с фильтрами Category. Проверки: 51 прежняя, одна интеграционная, одна нагрузочная.
 14. Успех тестов виден в Console Output и TRX из Artifacts.
-15. Ошибочный тест: сборка #15, ожидание большинства для пяти узлов заменено с 3 на 4.
+15. Ошибочный тест: сборка #19, ожидание большинства для пяти узлов заменено с 3 на 4.
 16. Assert.Equal не прошёл, dotnet test вернул ненулевой код; Package и Deploy помечены skipped.
 17. Dockerfile: SDK собирает Server, runtime запускает Server.dll; схема БД копируется в образ.
 18. Package: docker build выполняется только после Test.
-19. Тег образа равен BUILD_NUMBER. Это связывает сборку Jenkins и версию в Kubernetes.
+19. Тег образа содержит BUILD_NUMBER и первые восемь символов Git commit. Это связывает сборку Jenkins и версию в Kubernetes.
 20. Jenkins и Kubernetes Docker Desktop используют общий локальный image store. Push в registry не выполняется.
-21. Deploy содержит команды непосредственно в Jenkinsfile и явно выбирает docker-desktop / lab10.
+21. Deploy вызывает scripts/Deploy.ps1 и явно выбирает docker-desktop / lab10.
 22. В deployment.json из Artifacts посмотреть spec.template.spec.containers[0].image.
 23. В Console Output найти deployment successfully rolled out: обновление завершилось и есть готовые экземпляры.
 24. kubectl -n lab10 get pods показывает Running и READY 1/1.
@@ -101,4 +101,6 @@ NetworkTests запускает реальный TCP listener на свобод�
 Jenkinsfile не содержит паролей и токенов. Приватные файлы установленного Jenkins расположены вне проекта.
 При запуске Jenkins из IDE возможна некорректная унаследованная настройка Git; запускать его из обычного PowerShell.
 
-Текущая история Jenkins ограничена четырьмя записями: #14 SUCCESS, #15 Test FAILURE, #16 Deploy FAILURE, #17 SUCCESS. Исходные тесты сохранены, 53/53 прошли в финальном запуске.
+Текущая история Jenkins ограничена четырьмя записями: #18 SUCCESS, #19 Test FAILURE, #20 Deploy FAILURE, #21 SUCCESS. Исходные тесты сохранены, 53/53 прошли в финальном запуске.
+
+По предоставленному примеру добавлены scripts/Deploy.ps1, scripts/Start-Jenkins.ps1 и scripts/Initialize-Jenkins.groovy. Agent использует метку windows-lab10, команды bat выводятся в UTF-8. Отчёты и deploy.log сохраняются в results/BUILD_NUMBER и публикуются как Artifacts. В отличие от примера используется TCP автосервиса и Docker Desktop, а не HTTP доставки и Minikube.

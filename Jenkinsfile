@@ -10,7 +10,7 @@ pipeline {
     environment {
         KUBE_CONTEXT = 'docker-desktop'
         KUBE_NAMESPACE = 'lab10'
-        DEPLOYMENT = 'riot-server'
+        DEPLOYMENT = 'riot-server-missing'
         CONTAINER = 'server'
         RESULTS_DIR = "results/${BUILD_NUMBER}"
     }
