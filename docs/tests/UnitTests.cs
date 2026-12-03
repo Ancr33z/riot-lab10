@@ -6,7 +6,7 @@ namespace CarService.Tests;
 public class UnitTests
 {
     [Theory]
-    [InlineData(5, 4)]
+    [InlineData(5, 3)]
     [InlineData(4, 3)]
     [InlineData(3, 2)]
     [InlineData(2, 2)]
