@@ -1,0 +1,36 @@
+{
+  "Date": "2026-12-03",
+  "FinalBuild": 13,
+  "Result": "SUCCESS",
+  "Tests": {
+    "integration": {
+      "passed": 2,
+      "failed": 0,
+      "total": 2
+    },
+    "load": {
+      "passed": 1,
+      "failed": 0,
+      "total": 1
+    },
+    "unit": {
+      "passed": 11,
+      "failed": 0,
+      "total": 11
+    }
+  },
+  "Load": "Clients=20 Requests=220 ExpectedBusyErrors=19 UnexpectedErrors=0 ElapsedMs=1522,3 RequestsPerSecond=144,5",
+  "Smoke": {
+    "OrderId": 1,
+    "Status": "Completed",
+    "Operations": 4,
+    "Access": "Service via port-forward",
+    "Image": "riot-lab10-server:13"
+  },
+  "FailureChecks": {
+    "AfterFailureDeploymentImage": "riot-lab10-server:10",
+    "FailedTestImage11Exists": false,
+    "DeployFailureImage12Exists": true
+  },
+  "Release": "lab10-v3"
+}

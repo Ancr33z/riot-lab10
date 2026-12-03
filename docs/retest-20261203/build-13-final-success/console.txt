@@ -1,0 +1,227 @@
+Started by user Lab10
+Checking out git git://127.0.0.1:9418/lab10.git into C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10@script\f84b30e1c59f885cbb8cdd1f19ba96d4629ac77dbe66eafc1888322c2bc93aff\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url git://127.0.0.1:9418/lab10.git # timeout=10
+Fetching upstream changes from git://127.0.0.1:9418/lab10.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.50.1.windows.1'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:9418/lab10.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 0c6a11ade0c10424bf83a04c953e30f1bd67d64c (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 0c6a11ade0c10424bf83a04c953e30f1bd67d64c # timeout=10
+Commit message: "Restore deployment and demonstrate fresh release v3"
+ > git.exe rev-list --no-walk f56ada6c6a849836653ae5cb5a372507aad657f5 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 15 минут
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] deleteDir
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository git://127.0.0.1:9418/lab10.git
+ > git.exe init C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10 # timeout=10
+Fetching upstream changes from git://127.0.0.1:9418/lab10.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.50.1.windows.1'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:9418/lab10.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe config remote.origin.url git://127.0.0.1:9418/lab10.git # timeout=10
+ > git.exe config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 0c6a11ade0c10424bf83a04c953e30f1bd67d64c (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 0c6a11ade0c10424bf83a04c953e30f1bd67d64c # timeout=10
+Commit message: "Restore deployment and demonstrate fresh release v3"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restore)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet restore CarService.sln -p:NuGetAudit=false 
+  Определение проектов для восстановления...
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Client\Client.csproj (за 105 мс).
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Server\Server.csproj (за 270 мс).
+  Восстановлен C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\Tests.csproj (за 611 мс).
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet build CarService.sln -c Release --no-restore 
+  Client -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Client\bin\Release\net8.0\Client.dll
+  Server -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\Server\bin\Release\net8.0\Server.dll
+  Tests -> C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:02.91
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet test docs/tests/Tests.csproj -c Release --no-build --filter "Category!=Integration&Category!=Load" --logger "trx;LogFileName=unit.trx" --results-directory artifacts/tests 
+Тестовый запуск для C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Версия VSTest 17.14.1 (x64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Файл результатов: C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\artifacts\tests\unit.trx
+
+Пройден!   : не пройдено     0, пройдено    11, пропущено     0, всего    11, длительность 456 ms. - Tests.dll (net8.0)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet test docs/tests/Tests.csproj -c Release --no-build --filter "Category=Integration" --logger "trx;LogFileName=integration.trx" --results-directory artifacts/tests 
+Тестовый запуск для C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Версия VSTest 17.14.1 (x64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Файл результатов: C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\artifacts\tests\integration.trx
+
+Пройден!   : не пройдено     0, пройдено     2, пропущено     0, всего     2, длительность 628 ms. - Tests.dll (net8.0)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>dotnet test docs/tests/Tests.csproj -c Release --no-build --filter "Category=Load" --logger "trx;LogFileName=load.trx" --results-directory artifacts/tests 
+Тестовый запуск для C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\docs\tests\bin\Release\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Версия VSTest 17.14.1 (x64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Файл результатов: C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10\artifacts\tests\load.trx
+
+Пройден!   : не пройдено     0, пройдено     1, пропущено     0, всего     1, длительность 1 s. - Tests.dll (net8.0)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>docker build -t riot-lab10-server:13 -f Server/Dockerfile . 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 630B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0@sha256:6ba9644da07bb5b560a402acec9ca38711a0762969f1b61da261df5c9f6f85da
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0@sha256:67e16b7d568208713e05db7f7bcc81827679a636222160bf57bb148acd23622e
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 124B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:6ba9644da07bb5b560a402acec9ca38711a0762969f1b61da261df5c9f6f85da
+#6 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:6ba9644da07bb5b560a402acec9ca38711a0762969f1b61da261df5c9f6f85da 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:67e16b7d568208713e05db7f7bcc81827679a636222160bf57bb148acd23622e
+#7 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:67e16b7d568208713e05db7f7bcc81827679a636222160bf57bb148acd23622e 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 68.33kB 0.0s done
+#5 DONE 0.0s
+
+#8 [build 2/8] WORKDIR /src
+#8 CACHED
+
+#9 [build 4/8] COPY Server/Server.csproj Server/
+#9 CACHED
+
+#10 [build 3/8] COPY NuGet.Config .
+#10 CACHED
+
+#11 [build 5/8] RUN dotnet restore Server/Server.csproj -p:NuGetAudit=false
+#11 CACHED
+
+#12 [build 6/8] COPY Server/ Server/
+#12 DONE 0.1s
+
+#13 [build 7/8] COPY docs/schema.sql docs/schema.sql
+#13 DONE 0.1s
+
+#14 [build 8/8] RUN dotnet publish Server/Server.csproj -c Release --no-restore -o /out
+#14 6.518   Server -> /src/Server/bin/Release/net8.0/Server.dll
+#14 6.634   Server -> /out/
+#14 DONE 6.8s
+
+#15 [stage-1 2/3] WORKDIR /app
+#15 CACHED
+
+#16 [stage-1 3/3] COPY --from=build /out .
+#16 DONE 0.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.7s done
+#17 exporting manifest sha256:c9ece1c6f8c3c5752839a3a8217cdbc00af044abe611a3486e3de2b95d7d99e0 0.0s done
+#17 exporting config sha256:f51139c2b3879fc6fadf99a841f1a1e1d95762eeb758931efec87bd4a8cfd8cf 0.0s done
+#17 exporting attestation manifest sha256:32649253a0b03df8b17e26fca3db75919c313d3019733e54298dcabe0525e20f
+#17 exporting attestation manifest sha256:32649253a0b03df8b17e26fca3db75919c313d3019733e54298dcabe0525e20f 0.1s done
+#17 exporting manifest list sha256:666c5611026a0477147889ecb1db34bf412700cac8fb138347c419ad1c05120d 0.0s done
+#17 naming to docker.io/library/riot-lab10-server:13
+#17 naming to docker.io/library/riot-lab10-server:13 done
+#17 unpacking to docker.io/library/riot-lab10-server:13
+#17 unpacking to docker.io/library/riot-lab10-server:13 0.3s done
+#17 DONE 2.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/mt5vbs4ye3j14tfgdve24i1b2
+[Pipeline] bat
+
+C:\unik\RiOT\.lab10-ci\home\workspace\riot-lab10>docker image inspect riot-lab10-server:13  1>artifacts/image.json 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] powershell
+NAME             STATUS   ROLES           AGE   VERSION
+docker-desktop   Ready    control-plane   13d   v1.32.2
+namespace/lab10 configured
+configmap/riot-config unchanged
+service/riot-server unchanged
+deployment.apps/riot-server configured
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+Service check passed: Order=1 Status=Completed Image=riot-lab10-server:13
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
