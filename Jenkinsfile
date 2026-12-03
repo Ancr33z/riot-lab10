@@ -1,6 +1,7 @@
 pipeline {
     agent any
     options {
+        buildDiscarder(logRotator(numToKeepStr: '4'))
         skipDefaultCheckout(true)
         disableConcurrentBuilds()
         timeout(time: 15, unit: 'MINUTES')
