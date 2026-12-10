@@ -75,7 +75,7 @@ public class ConsensusCluster
             if (changed || forceElection || node.KnownLeader != leader)
                 await elected.SendAsync(new(elected.Id,node.Id,"LEADER",LeaderId:elected.Id),timeoutMs,log,stop);
             // Узел мог пропустить решения во время отказа. Сначала догоняет историю, затем голосует.
-            if (decisions.Count > 1000 && node.LastApplied < decisions[^1].ProposalId)
+            if (decisions.Count > 0 && node.LastApplied < decisions[^1].ProposalId)
                 foreach (var decision in decisions)
                     await LearnAsync(elected,node,decision,log,stop);
         }
