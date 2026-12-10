@@ -44,7 +44,7 @@ public sealed class NetworkTests : IAsyncLifetime
     [Fact, Trait("Category", "Integration")]
     public async Task Tcp_OrderLifecycleAndExpectedError()
     {
-        var response = await Send("CreateRepairOrder", new { customerId = 1, carId = 1, serviceId = 1, description = "TCP test" });
+        var response = await Send("CreateRepairOrder", new { customerId = 5125, carId = 1, serviceId = 1, description = "TCP test" });
         Assert.True(response.GetProperty("success").GetBoolean());
         int id = response.GetProperty("data").GetProperty("id").GetInt32();
         Assert.False((await Send("UpdateRepairStatus", new { repairOrderId = id, status = "InProgress" })).GetProperty("success").GetBoolean());
