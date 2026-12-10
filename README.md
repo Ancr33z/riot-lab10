@@ -19,7 +19,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-Jenkins.ps1
 
 Дождаться Ready у Node. Jenkins: http://127.0.0.1:8081/job/riot-lab10/.
 Пользователь: lab10. Данные входа хранятся вне репозитория в локальной папке .lab10-ci.
-Jenkins и Git daemon слушают только 127.0.0.1. Скрипт запускает их в фоне, если они ещё не работают.
+Скрипт запускает Jenkins в фоне на 127.0.0.1, если он ещё не работает.
 Он копирует Initialize-Jenkins.groovy в init.groovy.d. При старте Groovy настраивает метку
 исполнителя windows-lab10 и задание riot-lab10. Существующие пользователи и данные входа сохраняются.
 
@@ -46,20 +46,16 @@ dotnet run --project Client -- 5011
 
 ## Git и Jenkins
 
-Рабочий репозиторий — эта папка, ветка main.
-Локальный удалённый репозиторий: C:\unik\RiOT\.lab10-ci\repos\lab10.git.
-Git daemon предоставляет его Jenkins по git://127.0.0.1:9418/lab10.git.
-Push из рабочей папки идёт непосредственно в локальный bare-репозиторий.
+Jenkins берёт `Jenkinsfile` и код из ветки `main` репозитория `Ancr33z/riot-lab10` на GitHub.
 
 ```powershell
 git add .
 git commit -m "Describe the change"
-git push
+git push github main
 ```
 
 Затем нажать Build Now. Ручной запуск Pipeline разрешён условием.
 Jenkins получает код через Git. Незакоммиченные изменения не попадут в сборку.
-GitHub и публичная публикация не используются.
 
 ## Шесть этапов Jenkinsfile
 
@@ -84,7 +80,7 @@ Jenkins хранит только четыре последние сборки: 
 
 - Jenkinsfile — короткое описание шести этапов по предоставленному примеру; команды bat выводятся в UTF-8.
 - scripts/Deploy.ps1 — развертывание, четыре TCP-операции через Service и проверка версии по исходнику и журналу.
-- scripts/Start-Jenkins.ps1 — запуск установленного Jenkins и локального Git daemon.
+- scripts/Start-Jenkins.ps1 — запуск установленного Jenkins.
 - scripts/Initialize-Jenkins.groovy — настройка исполнителя и Pipeline from SCM при старте Jenkins.
 - docs/tests/NetworkTests.cs — TCP-интеграция и нагрузка 20 клиентов / 200 запросов.
 - docs/jenkins-job.xml — конфигурация Pipeline from SCM без секретов.

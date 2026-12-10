@@ -9,10 +9,14 @@ import org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition
 def instance = Jenkins.get()
 instance.setNumExecutors(1)
 instance.setLabelString('windows-lab10')
-def url = System.getenv('LAB10_GIT_URL') ?: 'git://127.0.0.1:9418/lab10.git'
+if (instance.getItem('riot-lab10') != null) {
+    instance.save()
+    return
+}
+def url = 'https://github.com/Ancr33z/riot-lab10.git'
 def scm = new GitSCM([new UserRemoteConfig(url, null, null, null)],
     [new BranchSpec('*/main')], false, [], null, null, [])
-def job = instance.getItem('riot-lab10') ?: instance.createProject(WorkflowJob, 'riot-lab10')
+def job = instance.createProject(WorkflowJob, 'riot-lab10')
 def definition = new CpsScmFlowDefinition(scm, 'Jenkinsfile')
 definition.setLightweight(false)
 job.setDefinition(definition)

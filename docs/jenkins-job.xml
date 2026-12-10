@@ -6,7 +6,7 @@
  <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps">
   <scm class="hudson.plugins.git.GitSCM" plugin="git">
    <configVersion>2</configVersion>
-   <userRemoteConfigs><hudson.plugins.git.UserRemoteConfig><url>git://127.0.0.1:9418/lab10.git</url></hudson.plugins.git.UserRemoteConfig></userRemoteConfigs>
+   <userRemoteConfigs><hudson.plugins.git.UserRemoteConfig><url>https://github.com/Ancr33z/riot-lab10.git</url></hudson.plugins.git.UserRemoteConfig></userRemoteConfigs>
    <branches><hudson.plugins.git.BranchSpec><name>*/main</name></hudson.plugins.git.BranchSpec></branches>
    <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations><submoduleCfg class="empty-list"/><extensions/>
   </scm>
